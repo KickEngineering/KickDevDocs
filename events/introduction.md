@@ -17,4 +17,4 @@ To configure your webhook, head to your [Kick Developer tab](https://kick.com/se
 
 **Important:** Your webhook URL must be accessible over the public internet. Localhost URLs (e.g. http://localhost:3000) won’t work unless you expose them using tools like Cloudflare Tunnel, ngrok, or similar services.
 
-Once your webhook is enabled, you’re ready to receive events. Continue to the next section to learn how to verify event payloads using the public key, ensuring they come directly from Kick. Full payload structures and available events are detailed on the [Webhook Payloads](event-types/) page.
+Once your webhook is enabled, you’re ready to receive events. Continue to the next section to learn how to verify event payloads using the public key, ensuring they come directly from Kick. Full payload structures and available events are detailed on the [Webhook Payloads](https://github.com/KickEngineering/KickDevDocs/blob/main/events/event-types/README.md) page.

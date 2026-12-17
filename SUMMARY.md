@@ -7,7 +7,7 @@
 
 * [App Setup](getting-started/kick-apps-setup.md)
 * [OAuth 2.1](getting-started/generating-tokens-oauth2-flow.md)
-* [Scopes](scopes/scopes.md)
+* [Scopes](getting-started/scopes.md)
 
 ## APIs
 
@@ -42,5 +42,5 @@
 
 ## How do I contribute?
 
-* [Contributing](CONTRIBUTING.md)
-* [Community Driven Projects](community/community-projects.md)
+* [Contributing](how-do-i-contribute/contributing.md)
+* [Community Driven Projects](how-do-i-contribute/community-projects.md)

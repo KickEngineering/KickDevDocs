@@ -37,15 +37,15 @@ Directs the user to the authorization server where they can log in and approve t
 
 **Query Parameters**
 
-| Name                    | Required            | Type   | Description                                                                                                                                                                                  |
-| ----------------------- | ------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `client_id`             | Yes                 | string | Your application's client ID                                                                                                                                                                 |
-| `response_type`         | Yes                 | string | `code`                                                                                                                                                                                       |
-| `redirect_uri`          | Yes                 | uri    | The URI to redirect users to after authorization. If your redirect URI host is 127.0.0.1, see this [workaround](generating-tokens-oauth2-flow.md#workaround-for-127.0.0.1-host-redirect-uri) |
-| `state`                 | Yes (at the moment) | string | A random string to maintain state between the request and callback                                                                                                                           |
-| `scope`                 | Yes                 | string | Scopes for request                                                                                                                                                                           |
-| `code_challenge`        | Yes                 | string | OAuth code challenge                                                                                                                                                                         |
-| `code_challenge_method` | Yes                 | string | `S256`                                                                                                                                                                                       |
+| Name                    | Required            | Type   | Description                                                                                                                                                                                                          |
+| ----------------------- | ------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `client_id`             | Yes                 | string | Your application's client ID                                                                                                                                                                                         |
+| `response_type`         | Yes                 | string | `code`                                                                                                                                                                                                               |
+| `redirect_uri`          | Yes                 | uri    | The URI to redirect users to after authorization. Must be an exact match. If your redirect URI host is 127.0.0.1, see this [workaround](generating-tokens-oauth2-flow.md#workaround-for-127.0.0.1-host-redirect-uri) |
+| `state`                 | Yes (at the moment) | string | A random string to maintain state between the request and callback                                                                                                                                                   |
+| `scope`                 | Yes                 | string | Scopes for request                                                                                                                                                                                                   |
+| `code_challenge`        | Yes                 | string | OAuth code challenge                                                                                                                                                                                                 |
+| `code_challenge_method` | Yes                 | string | `S256`                                                                                                                                                                                                               |
 
 **Response**
 
@@ -318,30 +318,47 @@ Pass in a token to revoke access to that token.
 
 **Headers**
 
-| Name         | Required | Type   | Value                             |
-| ------------ | -------- | ------ | --------------------------------- |
-| Content-Type | true     | string | application/x-www-form-urlencoded |
+<table><thead><tr><th width="173.03125">Name</th><th width="104.45703125">Required</th><th width="91">Type</th><th>Value</th></tr></thead><tbody><tr><td>Content-Type</td><td>true</td><td>string</td><td><code>application/x-www-form-urlencoded</code></td></tr><tr><td>Authorization</td><td>true</td><td>string</td><td><code>Basic base64(&#x3C;client_id>:&#x3C;client_secret>)</code></td></tr></tbody></table>
 
-**Query**
+**Body**
 
-| Name              | Required | Type   | Description                       |
-| ----------------- | -------- | ------ | --------------------------------- |
-| `token`           | Yes      | string | The token to be revoked           |
-| `token_hint_type` | No       | string | `access_token` or `refresh_token` |
+<table><thead><tr><th width="170.13671875">Name</th><th width="105.3203125">Required</th><th width="92.140625">Type</th><th>Description</th></tr></thead><tbody><tr><td><code>token</code></td><td>Yes</td><td>string</td><td>The token to be revoked</td></tr><tr><td><code>token_hint_type</code></td><td>No</td><td>string</td><td><code>access_token</code> or <code>refresh_token</code> <br>Helps the server find the token faster.</td></tr></tbody></table>
 
 **Response**
 
 {% tabs %}
 {% tab title="200" %}
-OK
+The token was revoked, or it did not exist. The response has no body.{
 {% endtab %}
 
 {% tab title="400" %}
+The `token` is missing from the request body:
+
 ```json
 {
-  "error": "Invalid request"
+    "error": "invalid_request"
 }
 ```
+
+The `token` belongs to a different app:
+
+```json
+{
+    "error": "unauthorized_client"
+}
+```
+
+The client credentials are missing or incorrect:
+
+```json
+{
+    "error": "invalid_client"
+}
+```
+{% endtab %}
+
+{% tab title="503" %}
+The token was not revoked. Retry the request.
 {% endtab %}
 {% endtabs %}
 
@@ -349,16 +366,23 @@ OK
 
 ```
 POST
-https://id.kick.com/oauth/revoke?token=<your_token>&token_hint_type=<token_type>
+https://id.kick.com/oauth/revoke
 
 Headers: 
 Content-Type: application/x-www-form-urlencoded
+Authorization: Basic <base64(client_id:client_secret)>
+
+Body:
+{
+    token=<your_token>
+    token_type_hint=<token_type>
+}
 ```
 
 #### Example Response
 
 ```
-OK
+200 OK
 ```
 
 ## Token Introspect Endpoint
