@@ -322,13 +322,13 @@ Pass in a token to revoke access to that token.
 
 **Body**
 
-<table><thead><tr><th width="170.13671875">Name</th><th width="105.3203125">Required</th><th width="92.140625">Type</th><th>Description</th></tr></thead><tbody><tr><td><code>token</code></td><td>Yes</td><td>string</td><td>The token to be revoked</td></tr><tr><td><code>token_hint_type</code></td><td>No</td><td>string</td><td><code>access_token</code> or <code>refresh_token</code> <br>Helps the server find the token faster.</td></tr></tbody></table>
+<table><thead><tr><th width="170.13671875">Name</th><th width="105.3203125">Required</th><th width="92.140625">Type</th><th>Description</th></tr></thead><tbody><tr><td><code>token</code></td><td>Yes</td><td>string</td><td>The token to be revoked</td></tr><tr><td><code>token_type_hint</code></td><td>No</td><td>string</td><td><code>access_token</code> or <code>refresh_token</code> <br>Helps the server find the token faster.</td></tr></tbody></table>
 
 **Response**
 
 {% tabs %}
 {% tab title="200" %}
-The token was revoked, or it did not exist. The response has no body.{
+The token was revoked, or it did not exist. The response has no body.
 {% endtab %}
 
 {% tab title="400" %}
