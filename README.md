@@ -60,26 +60,4 @@ Check out our Public Roadmap [here](https://github.com/orgs/KickEngineering/proj
 
 ## Changelog
 
-| Date       | Description                                                     |
-| ---------- | --------------------------------------------------------------- |
-| 02/12/2025 | Added delete app functionality                                  |
-| 02/12/2025 | Added DELETE /chat/:message\_id endpoint                        |
-| 27/11/2025 | Added pinned\_time\_seconds field to kicks.gifted event payload |
-| 25/11/2025 | Made refresh tokens reusable/flexible                           |
-| 25/11/2025 | Added tags and viewer\_count to GET /categories/:id             |
-| 21/11/2025 | Added custom\_tags to GET /livestreams                          |
-| 21/11/2025 | Added custom\_tags to GET /channels                             |
-| 27/10/2025 | Added GET /kicks/leaderboard endpoint                           |
-| 21/10/2025 | Added kicks.gifted webhook event                                |
-| 20/08/2025 | Added replies\_to field on chat message sent event              |
-| 28/07/2025 | Allow multiple broadcaster\_user\_id params on livestreams      |
-| 22/07/2025 | Added created\_at to chat message payload                       |
-| 23/05/2025 | Added moderation banned webhook event                           |
-| 21/05/2025 | Added moderation endpoints                                      |
-| 05/05/2025 | Added livestream metadata webhook event                         |
-| 15/04/2025 | Added reply chat message                                        |
-| 08/04/2025 | Added get channels by slug                                      |
-| 08/04/2025 | Added thumbnail to channels response                            |
-| 07/04/2025 | Added expires\_at to channel subscriptions payload              |
-| 07/04/2025 | Added identity object to chat sender payload                    |
-| 01/04/2025 | Added livestreams endpoint                                      |
+See the [Changelog](changelog.md) for the latest updates to the API.
